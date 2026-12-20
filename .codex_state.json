@@ -9,7 +9,9 @@
   "pending": [
     "push"
   ],
-  "last_verified_commit": "2ac085b17aa9d94efa6d50227456484cad23e28d",
+  "last_verified_commit": "63978da640a67cc229335fe49713976f744b3ede",
   "tests": "suite passed",
-  "blockers": []
+  "blockers": [
+    "GitHub integration cannot create repositories. Create an empty repository and push main."
+  ]
 }
