@@ -1,0 +1,47 @@
+.TH STREAMSTAT 1
+.SH NAME
+streamstat \- analyze latency samples and enforce a p95 budget
+.SH SYNOPSIS
+.B streamstat [options] summary|buckets|check FILE
+.SH DESCRIPTION
+Read one finite nonnegative number in milliseconds per line.
+Use - for stdin.
+Summary sorts samples for exact nearest-rank percentiles and computes the mean online.
+Buckets counts values within and above the limit.
+Check returns 3 when p95 exceeds the limit.
+Memory grows with sample count.
+.SH OPTIONS
+.TP
+.B \-\-config FILE
+Read literal limit and color settings from FILE. Must come first.
+.TP
+.B \-\-limit N
+Decimal integer from 0 to 999999999 without leading zeros. Default 250.
+.TP
+.B \-\-output NEWFILE
+Publish a plain report without overwriting. Requires hard links.
+.TP
+.B \-\-quiet
+Discard standard reports unless an output path was given.
+.TP
+.B \-\-color auto|always|never
+Auto uses color on a terminal unless NO_COLOR is nonempty.
+.TP
+.B \-\-plain
+Disable color.
+.TP
+.B \-\-dry\-run
+Print a plan without starting the engine.
+.TP
+.B \-\-help
+Print usage.
+.SH FILES
+$XDG_CONFIG_HOME/streamstat/config defaults under ~/.config.
+Use one key=value per line. Start comments with #.
+.SH EXAMPLE
+.nf
+printf '10\en25\en600\en' | bin/streamstat buckets -
+.fi
+.SH EXIT STATUS
+0 success, 1 operational failure, 2 invalid input arguments, 3 policy
+violation, 75 report directory locked.
