@@ -58,4 +58,10 @@ expect 0 --output report "${sample[@]}"
 cp report original
 expect 1 --output report "${sample[@]}"
 cmp original report
+printf '23\ninvalid\n' >mixed
+expect 1 --output incomplete --limit 10 check mixed
+[[ ! -s out && ! -e incomplete ]]
+printf '2e1\n1.5\n' >decimal
+expect 0 summary decimal
+grep -q 'mean=10.750 p50=1.500 p95=20.000' out
 echo "PASS $checks exit checks plus content assertions"
